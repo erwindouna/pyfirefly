@@ -289,6 +289,15 @@ class BudgetLimitAttributes(DataClassORJSONMixin):  # pylint: disable=too-many-i
 
 
 @dataclass
+class BudgetLimit(DataClassORJSONMixin):
+    """Model for a Firefly budget limit."""
+
+    type: str
+    id: str
+    attributes: BudgetLimitAttributes
+
+
+@dataclass
 class BillPaidDate(DataClassORJSONMixin):
     """Model for a Firefly bill paid date."""
 

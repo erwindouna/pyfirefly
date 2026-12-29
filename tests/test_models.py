@@ -80,6 +80,16 @@ async def test_account_transactions_model(
         end=datetime(2025, 12, 31, tzinfo=UTC),
     )
     assert transactions == snapshot
+    assert transactions[0].id == "2"
+    assert transactions[0].attributes.group_title == "Split transaction title."
+    splits = transactions[0].attributes.transactions
+    assert splits is not None
+    assert [split.description for split in splits] == [
+        "Vegetables",
+        "Salary",
+        "Transfer to savings",
+    ]
+    assert splits[0].amount == "123.45"
 
     # Now for all transactions
     aresponses.add(
@@ -220,6 +230,9 @@ async def test_budget_limits_model(
         end=datetime(2025, 12, 31, tzinfo=UTC),
     )
     assert budget_limits == snapshot
+    assert budget_limits[0].id == "2"
+    assert budget_limits[0].attributes.budget_id == "23"
+    assert budget_limits[0].attributes.amount == "123.45"
 
     # Now without a date range
     aresponses.add(
